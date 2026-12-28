@@ -131,7 +131,8 @@ const when=t=>t?(day(t)===day(Date.now())?'오늘 ':day(t)+' ')+hm(t):'';
 const span=x=>x.category==='event'?(x.happened_at?day(x.happened_at)+(x.ends_at&&day(x.ends_at)!==day(x.happened_at)?'~'+day(x.ends_at):''):''):x.happened_at?when(x.happened_at)+' 발생':x.reported_at?when(x.reported_at)+' 알려짐':when(x.updated_at)+' 확인';
 let base='';
 const stamp=()=>{const o=wx.doc.observed_at,late=!wx.saved&&!wx.doc.places.some(p=>p.status==='fresh');
- base=`날씨 ${day(o)!==day(Date.now())?day(o)+' ':''}${hm(o)}${late?' (늦어짐)':''} · 특이사항 ${ev.saved&&day(ev.doc.generated_at)!==day(Date.now())?day(ev.doc.generated_at)+' ':''}${hm(ev.doc.generated_at)}${ev.late?' (늦어짐)':''}`;
+ const sm=innerWidth<=400,D=x=>day(x)===day(Date.now())?'':(sm?day(x).replace(/월\s*/,'/').replace('일',''):day(x))+' ';
+ base=`날씨 ${D(o)}${hm(o)}${wx.saved&&sm?' 저장본':late?' (늦어짐)':''}${sm?'\n':' · '}특이사항 ${ev.saved?D(ev.doc.generated_at):''}${hm(ev.doc.generated_at)}${ev.saved&&sm?' 저장본':ev.late?' (늦어짐)':''}`;
  $('#tag').hidden=!(wx.saved||ev.saved);$('#tag').textContent=wx.saved&&ev.saved?'저장본':wx.saved?'날씨 저장본':'특이사항 저장본';$('#time').classList.toggle('old',late||ev.late)};
 // ── 그리기 ──
 const paint=()=>{const z=map.getZoom(),l=LY[layer],lv=level(),st=stOn();
