@@ -96,3 +96,4 @@ dl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}dt{fon
 #demo{max-width:calc(100vw - 20px)}
 .ver{display:inline-block;background:#24475a;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:3px;vertical-align:2px}
 .leaflet-street-pane.ras{filter:invert(1) hue-rotate(180deg) brightness(1.3) contrast(1.12) saturate(.85)}
+@media(max-width:799px){#map.fc .leaflet-control-attribution{white-space:normal}#map.fc:not(.sat)~#dock{bottom:calc(36px + env(safe-area-inset-bottom))}}
