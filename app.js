@@ -41,7 +41,7 @@ const loadEmd=c=>C.bundle?(packs[c.slice(0,2)]??=Feeds.json(`${UD}emd/${c.slice(
 Promise.all(['data/world.json',UD+'meta.json',UD+'sido.'+X,UD+'sgg.'+X,'data/subway.json',`data/terrain-${CC}.json`].map(Feeds.json).concat(Feeds.weather(),Feeds.events())).then(([world,M,sidoG,sggG,sub,T,wx,ev])=>{
 $('#msg').hidden=true;
 map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('날씨 <a href="https://www.weather.go.kr" target="_blank" rel="noopener">기상청</a> · 경계 통계청 SGIS · 지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>');
-const home=()=>map.fitBounds(M.bounds,wide()?{padding:[20,20]}:{paddingTopLeft:[0,70],paddingBottomRight:[0,130]});
+const home=()=>map.fitBounds(M.bounds,wide()?{padding:[20,20]}:{paddingTopLeft:[0,70],paddingBottomRight:[0,sat?178:130]});
 // 주소 끝의 #확대/위도/경도 로 같은 자리를 다시 연다
 const H=location.hash.slice(1).split('/').map(Number);H.length===3&&H.every(Number.isFinite)&&Math.abs(H[1])<85&&Math.abs(H[2])<=180?map.setView([H[1],H[2]],Math.min(18,Math.max(2,H[0]))):home();
 map.on('moveend',()=>{const c=map.getCenter();try{history.replaceState(null,'','#'+[+map.getZoom().toFixed(1),c.lat.toFixed(4),c.lng.toFixed(4)].join('/'))}catch{}});
@@ -133,7 +133,7 @@ const subStyle=f=>{const st=stOn();return{fillColor:LY[layer].c(val(U.get(f.prop
 const amt=v=>v==null?'자료 없음':v<.05?'없음':(+v.toFixed(1))+'mm';
 const num=v=>v==null?'-':vk()==='t'?`${Math.round(v)||0}°`:layer==='r'?(v<.05?'0':+v.toFixed(1)+'mm'):`${v.toFixed(1)}`;
 const div=html=>L.divIcon({html,className:'',iconSize:null});
-const note=()=>{const z=map.getZoom(),t=z<5?'다른 나라는 다음 단계':layer==='c'&&!cloudOK?'지금은 위성 사진을 못 불러와요':z>=STREET&&!street&&!sat?'거리 지도는 웹 주소에서 열려요':sat&&z>=15.5?'위성사진은 여기서부터 흐려져요':stOn()&&tileBad>3&&!tileOK?'거리 지도를 못 불러왔어요':emdBad&&level()>=2?'일부 동네 경계를 못 불러왔어요':places.length&&!places.some(p=>p[LY[layer].k]!=null)?'지금은 이 자료를 받지 못했어요':'';$('#demo').hidden=!t;$('#demo').textContent=t};
+const note=()=>{const z=map.getZoom(),t=z<5?'다른 나라는 다음 단계':layer==='c'&&!cloudOK?'지금은 위성 사진을 못 불러와요':z>=STREET&&!street&&!sat?'거리 지도는 웹 주소에서 열려요':sat&&z>=15.5?'건물은 지도로 바꾸면 또렷해요':stOn()&&tileBad>3&&!tileOK?'거리 지도를 못 불러왔어요':emdBad&&level()>=2?'일부 동네 경계를 못 불러왔어요':places.length&&!places.some(p=>p[LY[layer].k]!=null)?'지금은 이 자료를 받지 못했어요':'';$('#demo').hidden=!t;$('#demo').textContent=t};
 const ORDER=['11','50','26','27','12','43','30','51','28','41','47','48','52','44','31','36'];
 const draw=()=>{const z=map.getZoom(),lv=level(),used=[],vb=map.getBounds().pad(.05),st=stOn();labels.clearLayers();marks.clearLayers();
  const hit=r=>used.some(u=>r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1]);
@@ -211,7 +211,7 @@ field.on('click',e=>{L.DomEvent.stopPropagation(e);const c=e.layer.feature.prope
 $('#title').onclick=()=>show(`<h2>만능지도 읽는 법</h2><ul><li>확대할수록 시·도, 시·군·구, 읍·면·동으로 나뉘고, 지역을 누르면 그곳 날씨와 특이사항이 나와요.</li><li><b>관측</b>은 그 지역 안 관측소 값, <b>약</b>이 붙은 값은 안에 관측소가 없어 가까운 관측소들로 어림한 거예요. 지금 관측소는 ${places.length}곳이에요.</li><li>굵은 점선 테두리는 기상특보가 내려진 시·군·구예요. 산지나 평지만 해당할 때도 전체로 넓게 그려요.</li><li>바람의 흐르는 선은 관측소 바람을 이어 그린 거예요. 관측소에서 먼 바다는 비워 뒀어요.</li>${sky?'<li>구름은 약 30분에서 1시간 전 위성 적외선 사진이에요. 추운 밤에는 땅도 옅게 희어 보일 수 있어요.</li>':''}${C.satMap?'<li>위성지도는 2025년 사진을 구름 없이 이어 붙인 거예요. 한 점이 땅 10m라 건물 하나하나는 흐려요. 건물은 그림 지도에서 끝까지 확대해 보세요.</li>':''}<li>표시가 클수록 큰 일이고, 테두리가 점선인 표시는 더 넓은 지역까지만 확인됐다는 뜻이에요.</li></ul><p class="sub">특이사항은 프로그램이 공개 자료를 모아 정리한 것이라 틀릴 수 있어요. 급할 때는 재난문자와 119 안내를 따르세요.</p><p class="sub">자료: 기상청 · ${esc([...new Set(ev.doc.sources.map(s=>s.credit).filter(c=>c!=='기상청'))].join(' · '))} · ${esc(M.credit)} · © OpenStreetMap contributors · Overture Maps Foundation · Natural Earth · 지형 음영 Tilezen(SRTM, GMTED2010, ETOPO1)${sky?' · 위성 구름 NASA GIBS, 히마와리(일본 기상청)':''}</p>`);
 $('#all').onclick=()=>{const a=sortE(items.filter(x=>on[x.category])),n=a.filter(x=>x.la==null&&x.place?.precision!=='sea');if(!n.length)return list('특이사항 전체',a);
  show(`<h2>전국 주요 소식</h2><p class="sub">한 곳을 짚을 수 없어 지도에 표시하지 않은 소식이에요.</p>${rows(n)}<h2 style="margin-top:16px">지도에 있는 특이사항</h2>${rows(a.filter(x=>!n.includes(x)))}`);bind()};
-$('#sat')&&($('#sat').onclick=()=>{sat=!sat;satBtn();wz=-1;keep();paint();draw()});satBtn();
+$('#sat')&&($('#sat').onclick=()=>{sat=!sat;satBtn();wz=-1;keep();paint();if(map.getZoom()<7.5)home();draw()});satBtn();
 $('#zin').onclick=()=>map.zoomIn(1);$('#zout').onclick=()=>map.zoomOut(1);$('#home').onclick=()=>{$('#sheet').hidden=true;home()};
 $$('#layers button').forEach(b=>b.onclick=()=>{layer=b.dataset.l;legend();paint();draw();motion();keep()});
 map.on('zoomend',paint);map.on('moveend',()=>{needEmd();draw()});
