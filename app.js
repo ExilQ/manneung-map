@@ -7,8 +7,8 @@ const P={fire:'<path d="M12 3c1 4 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 
 ship:'<path d="M4 14h16l-2.500 5h-11zM12 4v10M12 5l5 6h-5"/>',gas:'<path d="M12 3v5M5 6l3.500 3.500M19 6l-3.500 3.500M3 13h5M16 13h5M7 20l2-4M17 20l-2-4"/>',cold:'<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>',
 dry:'<path d="M12 3c3 4 5.500 7 5.500 10.500a5.500 5.500 0 0 1-11 0C6.500 10 9 7 12 3zM5 4l14 16"/>',rain:'<path d="M12 3c3 4 5.500 7 5.500 10.500a5.500 5.500 0 0 1-11 0C6.500 10 9 7 12 3z"/>',wind:'<path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7"/>',
 wave:'<path d="M2 9c3-4 5-4 7 0s4 4 6 0 4-4 7 0M2 17c3-4 5-4 7 0s4 4 6 0 4-4 7 0"/>',quake:'<path d="M2 12h4l2-6 4 13 3-10 2 3h5"/>',hot:'<path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0zM12 9v7"/>',road:'<circle cx="12" cy="12" r="8.500"/><path d="M7 12h10"/>',
-warn:'<path d="M12 3 2.500 20h19zM12 10v4M12 17v.1"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',star:'<path d="m12 3 2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/>'};
-const KIND={fire:'fire',wildfire:'fire',traffic:'car',rail:'car',ship:'ship',water:'ship',gas:'gas',explosion:'gas',snow:'cold',cold:'cold',dry:'dry',drought:'dry',flood:'rain',tsunami:'wave',wave:'wave',wind:'wind',typhoon:'wind',dust:'wind',quake:'quake',heat:'hot',roadblock:'road',festival:'star',sports:'star',gathering:'star'};
+warn:'<path d="M12 3 2.500 20h19zM12 10v4M12 17v.1"/>',news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 13h7M7 16h4"/>',gavel:'<path d="M5 20h9M12 4l6 6M9 7l6 6M10.500 5.500l6 6-3 3-6-6zM15 13l5 5"/>',chart:'<path d="M4 20V5M4 20h16M7 15l4-5 3 3 5-7"/>',flag:'<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>',star:'<path d="m12 3 2.700 5.800 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3.100 1.200-6.200L3 9.600l6.300-.8z"/>'};
+const KIND={fire:'fire',wildfire:'fire',traffic:'car',rail:'car',ship:'ship',water:'ship',gas:'gas',explosion:'gas',snow:'cold',cold:'cold',dry:'dry',drought:'dry',flood:'rain',tsunami:'wave',wave:'wave',wind:'wind',typhoon:'wind',dust:'wind',quake:'quake',heat:'hot',roadblock:'road',rally:'flag',politics:'news',court:'gavel',economy:'chart',society:'news',service:'road',festival:'star',sports:'star',gathering:'star'};
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
 const cl=(y=0,f='#dfe8ef')=>`<path transform="translate(0 ${y})" d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1.500A3.300 3.300 0 0 1 17.500 18z" fill="${f}"/>`,dr=(c,n=3)=>[8,12,16].slice(0,n).map(x=>`<path d="M${x} 18l-1 3.500" stroke="${c}" stroke-width="2.200"/>`).join(''),fl='<circle cx="8" cy="20" r="1.600" fill="#fff"/><circle cx="12.500" cy="21" r="1.600" fill="#fff"/><circle cx="17" cy="20" r="1.600" fill="#fff"/>';
 const sunS='<circle cx="16" cy="8" r="4" fill="#ffd34d"/>',mn=(x,y,s)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M10 0a10 10 0 1 0 8 15A8.500 8.500 0 0 1 10 0z" fill="#ffe9a3"/>`;
@@ -24,24 +24,27 @@ r:{k:'rain_day_mm',c:ramp([[0,'#26394a'],[.1,'#2d5f86'],[2,'#2f8cc4'],[10,'#49b9
 w:{k:'wind_ms',c:ramp([[0,'#26394a'],[2,'#23665f'],[4,'#2f9a78'],[8,'#a5c94d'],[14,'#f0a63a'],[21,'#e8483a']]),n:[0,2,4,8,14,21],u:'m/s'},
 c:{k:'temp_c',c:()=>'#1d3344'}};
 if(!C.sat){delete LY.c;$('#layers [data-l=c]').remove()}
-const CAT={accident:['사건사고','fire','acc'],disaster:['기상재해','warn','dis'],news:['주요 소식','news','nws'],rally:['집회·시위','flag','ral'],event:['행사','star','evt']},CORE=['accident','disaster','event'];
+const CAT={accident:['사건사고','fire','acc'],disaster:['기상재해','warn','dis'],issue:['주요 소식','news','nws'],event:['행사','star','evt']},CORE=['accident','disaster','event'];
 const mk=(x,n)=>{const c=CAT[x.category];return`<div class="mk ${c[2]} s${n?2:x.severity||2} ${!n&&x.status==='ended'?'end':''}">${ic(n?c[1]:KIND[x.kind]||c[1])}${n?`<span class="n">${n}</span>`:''}</div>`};
 // ── 설정 기억 ──
 let store={};try{store=JSON.parse(localStorage.mmap2||'{}')}catch{}
-let layer=LY[store.layer]?store.layer:'t',on={accident:true,disaster:true,news:true,rally:true,event:true,...store.on};
+let layer=LY[store.layer]?store.layer:'t',on={accident:true,disaster:true,issue:true,event:true,...store.on};
 const vk=()=>layer==='c'?'t':layer;
-const keep=()=>{try{localStorage.mmap2=JSON.stringify({layer,on})}catch{}};
+let sat=!!(C.satMap&&store.sat);const keep=()=>{try{localStorage.mmap2=JSON.stringify({layer,on,sat})}catch{}};
 // ── 지도 ──
 const wide=()=>innerWidth>=800,STREET=12;
 const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:2,maxZoom:18,zoomSnap:.5,maxBounds:[[-75,-190],[84,200]]}).setView([36,127.8],6.5);
-for(const[p,z]of[['world',150],['street',250],['fill',300],['sub',310],['relief',320],['water',330],['edge',420],['rail',430]])map.createPane(p).style.zIndex=z;
-for(const p of['street','relief','water','edge','rail'])map.getPane(p).style.pointerEvents='none';
+for(const[p,z]of[['world',150],['satmap',240],['street',250],['fill',300],['sub',310],['relief',320],['water',330],['road',340],['edge',420],['rail',430]])map.createPane(p).style.zIndex=z;
+for(const p of['satmap','street','relief','water','road','edge','rail'])map.getPane(p).style.pointerEvents='none';
 const cv=p=>L.canvas({pane:p,padding:.3}),CC=C.countries[0],UD=`data/units/${CC}/`,X=C.bundle?'json':'geojson',packs={};
 const loadEmd=c=>C.bundle?(packs[c.slice(0,2)]??=Feeds.json(`${UD}emd/${c.slice(0,2)}.json`).catch(e=>{delete packs[c.slice(0,2)];throw e})).then(b=>b[c]):Feeds.json(`${UD}emd/${c}.geojson`);
 Promise.all(['data/world.json',UD+'meta.json',UD+'sido.'+X,UD+'sgg.'+X,'data/subway.json',`data/terrain-${CC}.json`].map(Feeds.json).concat(Feeds.weather(),Feeds.events())).then(([world,M,sidoG,sggG,sub,T,wx,ev])=>{
 $('#msg').hidden=true;
 map.attributionControl.setPrefix(false);map.attributionControl.addAttribution('날씨 <a href="https://www.weather.go.kr" target="_blank" rel="noopener">기상청</a> · 경계 통계청 SGIS · 지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>');
-const home=()=>map.fitBounds(M.bounds,wide()?{padding:[20,20]}:{paddingTopLeft:[0,70],paddingBottomRight:[0,130]});home();
+const home=()=>map.fitBounds(M.bounds,wide()?{padding:[20,20]}:{paddingTopLeft:[0,70],paddingBottomRight:[0,130]});
+// 주소 끝의 #확대/위도/경도 로 같은 자리를 다시 연다
+const H=location.hash.slice(1).split('/').map(Number);H.length===3&&H.every(Number.isFinite)&&Math.abs(H[1])<85&&Math.abs(H[2])<=180?map.setView([H[1],H[2]],Math.min(18,Math.max(2,H[0]))):home();
+map.on('moveend',()=>{const c=map.getCenter();try{history.replaceState(null,'','#'+[+map.getZoom().toFixed(1),c.lat.toFixed(4),c.lng.toFixed(4)].join('/'))}catch{}});
 const LV=M.levels,level=()=>{const z=map.getZoom();let i=0;LV.forEach((l,k)=>{if(z>=l.zoom)i=k});return i};
 // ── 단위(시·도 → 시·군·구 → 읍·면·동): 코드 앞자리가 위 단위 ──
 const U=new Map(),bb=g=>{const b=[180,90,-180,-90],f=c=>{if(typeof c[0]==='number'){if(c[0]<b[0])b[0]=c[0];if(c[1]<b[1])b[1]=c[1];if(c[0]>b[2])b[2]=c[0];if(c[1]>b[3])b[3]=c[1]}else c.forEach(f)};f(g.coordinates);return b};
@@ -59,9 +62,19 @@ const edge=L.geoJSON(sidoG,{renderer:cv('edge'),interactive:false,style:{color:'
 // ── 실제 지형: 산과 골짜기 음영, 강, 호수 ──
 const relief=Live.relief({pane:'relief',minNativeZoom:5,maxNativeZoom:C.reliefMax||10,minZoom:5,maxZoom:18,max:C.reliefMax||10,pack:C.reliefPack,box:C.reliefBox||{5:[112,148,25,49],6:[113,147,26,48],7:[115,145,27,46],8:[121,136,31,41.5],max:[124.5,131.95,33,38.8]},keepBuffer:1}).addTo(map);
 const waterR=cv('water'),lakes=L.layerGroup().addTo(map),rivers=L.layerGroup().addTo(map),ll=a=>a.map(([x,y])=>[y,x]);let wz=-1;
-const water=()=>{const z=map.getZoom(),st=street&&z>=STREET,k=st?0:Math.floor(z);if(k===wz)return;wz=k;rivers.clearLayers();lakes.clearLayers();if(!k)return;
+const water=()=>{const z=map.getZoom(),st=stOn(),k=st||sat?0:Math.floor(z);if(k===wz)return;wz=k;rivers.clearLayers();lakes.clearLayers();if(!k)return;
  for(const w of T.water)if(w[0]<=z)L.polygon(w.slice(1).map(ll),{renderer:waterR,interactive:false,stroke:false,fillColor:'#102c40',fillOpacity:.92}).addTo(lakes);
  for(const r of T.rivers)if(r[1]<=z+1)L.polyline(r[2].map(ll),{renderer:waterR,interactive:false,color:'#a9e0ff',weight:(r[1]<=7?1.7:r[1]<=8?1.3:1)*(z>=9?1.25:1),opacity:.72}).addTo(rivers)};
+// ── 큰길: 고속도로부터, 확대할수록 더 작은 길까지 ──
+const roadR=cv('road'),RD={motorway:[7.5,'#ffc56b',1.9],trunk:[9,'#ffe3ad',1.3],primary:[10,'#e6edf2',1],secondary:[11,'#d5dee5',.8]},rds={},rl={};
+const dec=q=>{let x=0,y=0;const o=[];for(let i=0;i<q.length;i+=2){x+=q[i];y+=q[i+1];o.push([y/1e5,x/1e5])}return o};
+const getR=f=>rds[f]??=Feeds.json(`data/${f}-${CC}.json`).then(d=>{for(const k in d)rl[k]=L.layerGroup(d[k].map(q=>L.polyline(dec(q),{renderer:roadR,interactive:false,color:RD[k][1],weight:RD[k][2],opacity:.8})));later()}).catch(()=>{delete rds[f]});
+const roads=()=>{const z=map.getZoom(),st=stOn();if(z>=7.5&&!st)getR('roads');if(sat&&z>=11)getR('roads2');
+ for(const k in rl){const see=z>=RD[k][0]&&!st&&(k!=='secondary'||sat);if(see){if(!map.hasLayer(rl[k]))rl[k].addTo(map);const w=RD[k][2]*(z>=13?2:z>=11?1.4:1),o=sat?.95:.7;if(rl[k].w!==w+'/'+o){rl[k].w=w+'/'+o;rl[k].eachLayer(l=>l.setStyle({weight:w,opacity:o}))}}else rl[k].remove()}};
+// ── 위성지도 ──
+const satL=C.satMap&&L.tileLayer(C.satMap,{pane:'satmap',maxNativeZoom:15,maxZoom:18,keepBuffer:1,attribution:'위성사진 <a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025)'});
+const stOn=()=>!!street&&!sat&&map.getZoom()>=STREET;
+const satBtn=()=>{const b=$('#sat');if(!C.satMap)return b?.remove();b.setAttribute('aria-pressed',sat);b.textContent=sat?'지도':'위성';b.setAttribute('aria-label',sat?'그림 지도로 바꾸기':'위성지도로 바꾸기');$('#map').classList.toggle('sat',sat);sat?satL.addTo(map):satL.remove()};
 const warnR=cv('edge'),subR=cv('sub'),wl=L.layerGroup(),rail=L.layerGroup(),railR=cv('rail'),labels=L.layerGroup().addTo(map),marks=L.layerGroup().addTo(map),ring=L.layerGroup().addTo(map);
 for(const[a,b,c]of sub.e)L.polyline([sub.s[a].slice(1),sub.s[b].slice(1)],{renderer:railR,interactive:false,color:c,weight:3,opacity:.85}).addTo(rail);
 // 읍·면·동 경계는 보이는 시·군·구 것만 그때그때 읽는다
@@ -95,7 +108,7 @@ const val=u=>{let r=wxc.get(u.c);if(r)return r;const f=UV.get(u.c);
 // ── 특이사항을 단위에 붙이기 ──
 const areaHit=(c,a)=>a.some(x=>c===x||c.startsWith(x)||x.startsWith(c)||(x.length===5&&x.endsWith('0')&&c.startsWith(x.slice(0,4))));
 const isWarn=x=>x.category==='disaster'&&x.areas?.length&&x.status==='ongoing'&&x.verification==='official';
-const takeE=()=>{items=ev.list.map(x=>{const y={...x,category:CAT[x.category]?x.category:'news',la:x.place?.lat,lo:x.place?.lon},pr=x.place?.precision;if(pr==='sea'||pr==='country'||y.la==null){y.la=null;y.unit='';return y}
+const takeE=()=>{items=ev.list.map(x=>{const y={...x,category:CAT[x.category]?x.category:'issue',la:x.place?.lat,lo:x.place?.lon},pr=x.place?.precision;if(pr==='sea'||pr==='country'||pr==='national'||y.la==null){y.la=null;y.unit='';return y}
  const un=x.place.units;let c=String(un?.emd?.code||un?.sgg?.code||un?.sido?.code||x.place.code||'');const s=U.has(c.slice(0,5))&&c.length>=5?c.slice(0,5):null;if(pr==='sido'){y.unit=U.has(c.slice(0,2))?c.slice(0,2):(SGG.find(u=>has(u,y.la,y.lo))?.c||'').slice(0,2)}else y.unit=c.length===10&&s?c:s||SGG.find(u=>has(u,y.la,y.lo))?.c||'';
  if(isWarn(x)){const us=SGG.filter(u=>areaHit(u.c,x.areas));if(us.length>1){const a=us.reduce((q,u)=>q+u.la,0)/us.length,o=us.reduce((q,u)=>q+u.lo,0)/us.length,n=us.sort((p,q)=>km(a,o,p.la,p.lo)-km(a,o,q.la,q.lo))[0];y.la=n.la;y.lo=n.lo}y.warn=true}return y});
  wl.clearLayers();for(const x of items)if(x.warn)L.geoJSON({type:'FeatureCollection',features:SGG.filter(u=>areaHit(u.c,x.areas)).map(u=>u.f)},{renderer:warnR,interactive:false,style:{color:{cold:'#8fc7ff',snow:'#e8f1ff',dry:'#ffb35c',heat:'#ff7a5c',wind:'#d6e36a',flood:'#5fb4ff'}[x.kind]||'#ffd34d',weight:2.5,dashArray:'6 4',fill:false}}).addTo(wl);
@@ -112,16 +125,17 @@ const stamp=()=>{const o=wx.doc.observed_at,late=!wx.saved&&!wx.doc.places.some(
  base=`날씨 ${day(o)!==day(Date.now())?day(o)+' ':''}${hm(o)}${late?' (늦어짐)':''} · 특이사항 ${ev.saved&&day(ev.doc.generated_at)!==day(Date.now())?day(ev.doc.generated_at)+' ':''}${hm(ev.doc.generated_at)}${ev.late?' (늦어짐)':''}`;
  $('#tag').hidden=!(wx.saved||ev.saved);$('#tag').textContent=wx.saved&&ev.saved?'저장본':wx.saved?'날씨 저장본':'특이사항 저장본';$('#time').classList.toggle('old',late||ev.late)};
 // ── 그리기 ──
-const paint=()=>{const z=map.getZoom(),l=LY[layer],lv=level(),st=street&&z>=STREET;
- field.setStyle(f=>{const c=f.properties.code,h=lv>=2&&emd.get(c)?.layer;return{fillColor:l.c(val(U.get(c))[layer]),fillOpacity:h?0:st?.18:.86,color:st?'#8aa0b0':'#0a151e',weight:lv?1:0,opacity:lv?.9:0}});
- if(lv>=2)for(const e of emd.values())if(e.layer&&map.hasLayer(e.layer))e.layer.setStyle(subStyle);edge.setStyle({weight:lv?2.4:1.8})};
-const subStyle=f=>{const st=street&&map.getZoom()>=STREET;return{fillColor:LY[layer].c(val(U.get(f.properties.code))[layer]),fillOpacity:st?(map.getZoom()>=14?.1:.22):.86,color:st?'#d5e2ec':'#0a151e',weight:st?1:.8,opacity:st?.55:.7}};
+const paint=()=>{const z=map.getZoom(),l=LY[layer],lv=level(),st=stOn();
+ field.setStyle(f=>{const c=f.properties.code,h=lv>=2&&emd.get(c)?.layer;return{fillColor:l.c(val(U.get(c))[layer]),fillOpacity:h?0:st?.18:sat?tint(z):.86,color:st?'#8aa0b0':sat?'#f1f6fa':'#0a151e',weight:lv?1:0,opacity:lv?(sat?.55:.9):0}});
+ if(lv>=2)for(const e of emd.values())if(e.layer&&map.hasLayer(e.layer))e.layer.setStyle(subStyle);edge.setStyle({weight:lv?2.4:1.8,color:sat?'#fff':'#0a151e',opacity:sat?.75:1})};
+const tint=z=>layer==='c'?0:z>=13?.06:z>=11?.16:.3;            // 위성지도 위에는 날씨 색을 옅게만
+const subStyle=f=>{const st=stOn();return{fillColor:LY[layer].c(val(U.get(f.properties.code))[layer]),fillOpacity:st?(map.getZoom()>=14?.1:.22):sat?tint(map.getZoom()):.86,color:st?'#d5e2ec':sat?'#fff':'#0a151e',weight:st?1:.8,opacity:st?.55:sat?.5:.7,dashArray:sat?'2 5':null}};
 const amt=v=>v==null?'자료 없음':v<.05?'없음':(+v.toFixed(1))+'mm';
 const num=v=>v==null?'-':vk()==='t'?`${Math.round(v)||0}°`:layer==='r'?(v<.05?'0':+v.toFixed(1)+'mm'):`${v.toFixed(1)}`;
 const div=html=>L.divIcon({html,className:'',iconSize:null});
-const note=()=>{const z=map.getZoom(),t=z<5?'다른 나라는 다음 단계':layer==='c'&&!cloudOK?'지금은 위성 사진을 못 불러와요':z>=STREET&&!street?'거리 지도는 웹 주소에서 열려요':z>=STREET&&tileBad>3&&!tileOK?'거리 지도를 못 불러왔어요':emdBad&&level()>=2?'일부 동네 경계를 못 불러왔어요':places.length&&!places.some(p=>p[LY[layer].k]!=null)?'지금은 이 자료를 받지 못했어요':'';$('#demo').hidden=!t;$('#demo').textContent=t};
+const note=()=>{const z=map.getZoom(),t=z<5?'다른 나라는 다음 단계':layer==='c'&&!cloudOK?'지금은 위성 사진을 못 불러와요':z>=STREET&&!street&&!sat?'거리 지도는 웹 주소에서 열려요':sat&&z>=15.5?'위성사진은 여기서부터 흐려져요':stOn()&&tileBad>3&&!tileOK?'거리 지도를 못 불러왔어요':emdBad&&level()>=2?'일부 동네 경계를 못 불러왔어요':places.length&&!places.some(p=>p[LY[layer].k]!=null)?'지금은 이 자료를 받지 못했어요':'';$('#demo').hidden=!t;$('#demo').textContent=t};
 const ORDER=['11','50','26','27','12','43','30','51','28','41','47','48','52','44','31','36'];
-const draw=()=>{const z=map.getZoom(),lv=level(),used=[],vb=map.getBounds().pad(.05),st=street&&z>=STREET;labels.clearLayers();marks.clearLayers();
+const draw=()=>{const z=map.getZoom(),lv=level(),used=[],vb=map.getBounds().pad(.05),st=stOn();labels.clearLayers();marks.clearLayers();
  const hit=r=>used.some(u=>r[0]<u[2]&&r[2]>u[0]&&r[1]<u[3]&&r[3]>u[1]);
  const spot=(la,lo,w,h,tries)=>{const p=map.latLngToContainerPoint([la,lo]);for(const[dx,dy]of tries){const x=p.x+dx,y=p.y+dy,r=[x-w/2,y-h/2,x+w/2,y+h/2];if(!hit(r)){used.push(r);return map.containerPointToLatLng([x,y])}}return null};
  const RING=[[0,0]];for(const r of[14,24,36,50,64])for(let a=0;a<12;a++)RING.push([Math.cos(a*Math.PI/6)*r,Math.sin(a*Math.PI/6)*r]);
@@ -135,7 +149,7 @@ const draw=()=>{const z=map.getZoom(),lv=level(),used=[],vb=map.getBounds().pad(
  for(const it of[...items].sort((a,b)=>b.severity-a.severity)){if(!on[it.category]||it.la==null||!vb.contains([it.la,it.lo]))continue;const p=map.latLngToContainerPoint([it.la,it.lo]),g=gs.find(g=>g.c===it.category&&Math.hypot(g.x-p.x,g.y-p.y)<R);if(g)g.a.push(it);else gs.push({c:it.category,x:p.x,y:p.y,a:[it]})}
  gs.forEach((g,i)=>{for(const o of gs.slice(0,i))if(Math.abs(o.x-g.x)<q&&Math.abs(o.y-g.y)<q)g.x=o.x+q});
  for(const g of gs){used.push([g.x-hw,g.y-hw,g.x+hw,g.y+hw]);const n=g.a.length,x=g.a[0],t=n>1?`${CAT[g.c][0]} ${n}건`:x.title,far=n===1&&!x.warn&&lv>=1&&x.unit.length<LV[Math.min(lv,2)].len;
-  L.marker(map.containerPointToLatLng([g.x,g.y]),{icon:L.divIcon({html:mk(x,n>1?n:0).replace('class="mk ',`class="mk ${far?'wide ':''}`),className:'',iconSize:z<9?[24,24]:[30,30]}),title:t,alt:t,zIndexOffset:({event:0,news:300,rally:400,disaster:500,accident:900}[g.c]||0)+(x.severity||0)*20}).on('click',()=>n>1?list(t,g.a):item(x)).addTo(marks)}}
+  L.marker(map.containerPointToLatLng([g.x,g.y]),{icon:L.divIcon({html:mk(x,n>1?n:0).replace('class="mk ',`class="mk ${far?'wide ':''}`),className:'',iconSize:z<9?[24,24]:[30,30]}),title:t,alt:t,zIndexOffset:({event:0,issue:400,disaster:500,accident:900}[g.c]||0)+(x.severity||0)*20}).on('click',()=>n>1?list(t,g.a):item(x)).addTo(marks)}}
  // 명소와 봉우리: 가까이 가면 명소가 먼저, 멀면 지역 이름이 먼저
  const spots=()=>{for(const p of T.places){if(p[3]>z||!vb.contains([p[1],p[2]]))continue;const at=spot(p[1],p[2],p[0].length*12+8,30,[[0,9]]);if(!at)continue;
   L.marker([p[1],p[2]],{icon:div(`<div class="pl"><i></i>${esc(p[0])}</div>`),title:p[0],alt:p[0],zIndexOffset:-200}).on('click',()=>place(p)).addTo(labels)}};
@@ -150,7 +164,7 @@ const draw=()=>{const z=map.getZoom(),lv=level(),used=[],vb=map.getBounds().pad(
  const c=map.getCenter(),s=lv>0&&SGG.find(u=>has(u,c.lat,c.lng)),here=s&&(lv>=2&&[...U.values()].find(u=>u.lv===2&&u.c.startsWith(s.c)&&has(u,c.lat,c.lng))||s);
  $('#time').textContent=here?`${full(here)} · ${hm(wx.doc.observed_at)}`:base;
  $$('#steps button').forEach((b,i)=>b.setAttribute('aria-current',i===lv));
- const tog=(l,b)=>b?l.addTo(map):l.remove();water();relief.setOpacity(st?.55:1);tog(rail,z>=10&&(!street||z<STREET));tog(wl,on.disaster&&z>=5);if(street)tog(street,z>=STREET);note()};
+ const tog=(l,b)=>b?l.addTo(map):l.remove();water();relief.setOpacity(sat?0:st?.55:1);roads();tog(rail,z>=10&&!stOn());tog(wl,on.disaster&&z>=5);if(street)tog(street,stOn());note()};
 $('#steps').innerHTML=LV.map(l=>`<button>${esc(l.name)}</button>`).join('');
 $$('#steps button').forEach((b,i)=>b.onclick=()=>{$('#sheet').hidden=true;i?map.setZoom(i===LV.length-1?15:LV[i].zoom+.5):home()});
 // ── 흐르는 바람과 위성 구름 ──
@@ -168,7 +182,7 @@ new MutationObserver(()=>{const h=$('#sheet').hidden;$('#dock').style.visibility
 const PREC={point:'정확한 위치',emd:'읍·면·동까지 확인',sgg:'시·군·구까지만 확인',sido:'시·도까지만 확인',sea:'바다 구역'};
 const item=x=>{ring.clearLayers();if(x.la!=null&&x.place.radius_km&&!x.warn&&x.place.precision!=='point'&&x.category!=='event')L.circle([x.la,x.lo],{radius:x.place.radius_km*1000,color:'#fff',weight:1.5,dashArray:'4 5',fillOpacity:.08,interactive:false}).addTo(ring);
  const c=CAT[x.category],src=x.sources.filter(s=>web(s.url)).filter((s,i,a)=>a.findIndex(t=>t.name===s.name)===i);
- show(`<span class="tag ${c[2]}">${c[0]}</span><h2>${esc(x.title)}</h2><p><b>${esc(span(x))}</b><br>${esc(x.place?.name)}</p><p><span class="chip">${esc(x.status_label)}</span>${x.category==='event'?'':`<span class="chip">크기 ${esc(x.severity_label)}</span>`}<span class="chip">${esc(x.verification_label)}</span></p><p>${esc(x.summary)}</p>
+ show(`<span class="tag ${c[2]}">${c[0]}</span><h2>${esc(x.title)}</h2><p><b>${esc(span(x))}</b><br>${esc(x.place?.name)}</p><p><span class="chip">${esc(x.status_label)}</span>${x.category==='event'?'':`<span class="chip">크기 ${esc(x.severity_label)}</span>`}<span class="chip">${esc(x.verification_label)}</span></p><p>${esc(x.summary)}</p>${x.headline?.text?`<p class="sub">${esc(x.headline.name||'')} 제목: ${esc(x.headline.text)}</p>`:''}${x.crowd?.length?`<p><b>모인 사람</b><br>${x.crowd.map(c=>`${esc(c.by||'집계한 곳 모름')}: ${typeof c.n==='number'?c.n.toLocaleString('ko-KR')+'명':esc(c.n)}`).join('<br>')}</p>`:''}${x.sides?.length?`<p><b>참가한 쪽</b> ${x.sides.map(esc).join(', ')}</p>`:''}
  ${x.history?.length?`<ul class="hist">${x.history.slice(-4).map(h=>`<li><time>${esc(when(h.at))}</time>${esc(h.text)}</li>`).join('')}</ul>`:''}<p class="sub">위치: ${x.warn?'시·군·구 단위로 발표':PREC[x.place?.precision]||'대략'} · ${esc(when(x.updated_at))} 갱신</p>
  <div class="go">${src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join('')}</div>`)};
 const rows=a=>a.map(x=>`<button class="row" data-i="${esc(x.id)}">${mk(x)}<span>${esc(x.title)}<small>${esc(span(x))} · ${esc(x.status_label)}</small></span></button>`).join('');
@@ -194,9 +208,10 @@ const region=u=>{ring.clearLayers();const w=val(u),p=path(u).slice(0,-1),inn=sor
  <p><b>이 지역 특이사항 ${inn.length}건</b></p>${inn.length?rows(inn):'<p class="sub">지금 올라온 소식이 없어요.</p>'}${ab.length?`<p><b>더 넓은 지역에 해당</b></p>${rows(ab)}`:''}
  ${u.lv<2?`<div class="go"><button class="row" style="justify-content:center;margin:0" data-u="${u.c}" data-in="1">${esc(LV[u.lv+1].name)}로 나눠 보기</button></div>`:''}`);bind()};
 field.on('click',e=>{L.DomEvent.stopPropagation(e);const c=e.layer.feature.properties.code;region(U.get(level()?c:c.slice(0,2)))});map.on('click',()=>$('#sheet').hidden=true);
-$('#title').onclick=()=>show(`<h2>만능지도 읽는 법</h2><ul><li>확대할수록 시·도, 시·군·구, 읍·면·동으로 나뉘고, 지역을 누르면 그곳 날씨와 특이사항이 나와요.</li><li><b>관측</b>은 그 지역 안 관측소 값, <b>약</b>이 붙은 값은 안에 관측소가 없어 가까운 관측소들로 어림한 거예요. 지금 관측소는 ${places.length}곳이에요.</li><li>굵은 점선 테두리는 기상특보가 내려진 시·군·구예요. 산지나 평지만 해당할 때도 전체로 넓게 그려요.</li><li>바람의 흐르는 선은 관측소 바람을 이어 그린 거예요. 관측소에서 먼 바다는 비워 뒀어요.</li>${sky?'<li>구름은 약 30분에서 1시간 전 위성 적외선 사진이에요. 추운 밤에는 땅도 옅게 희어 보일 수 있어요.</li>':''}<li>표시가 클수록 큰 일이고, 테두리가 점선인 표시는 더 넓은 지역까지만 확인됐다는 뜻이에요.</li></ul><p class="sub">특이사항은 프로그램이 공개 자료를 모아 정리한 것이라 틀릴 수 있어요. 급할 때는 재난문자와 119 안내를 따르세요.</p><p class="sub">자료: 기상청 · ${esc([...new Set(ev.doc.sources.map(s=>s.credit).filter(c=>c!=='기상청'))].join(' · '))} · ${esc(M.credit)} · © OpenStreetMap contributors · Overture Maps Foundation · Natural Earth · 지형 음영 Tilezen(SRTM, GMTED2010, ETOPO1)${sky?' · 위성 구름 NASA GIBS, 히마와리(일본 기상청)':''}</p>`);
+$('#title').onclick=()=>show(`<h2>만능지도 읽는 법</h2><ul><li>확대할수록 시·도, 시·군·구, 읍·면·동으로 나뉘고, 지역을 누르면 그곳 날씨와 특이사항이 나와요.</li><li><b>관측</b>은 그 지역 안 관측소 값, <b>약</b>이 붙은 값은 안에 관측소가 없어 가까운 관측소들로 어림한 거예요. 지금 관측소는 ${places.length}곳이에요.</li><li>굵은 점선 테두리는 기상특보가 내려진 시·군·구예요. 산지나 평지만 해당할 때도 전체로 넓게 그려요.</li><li>바람의 흐르는 선은 관측소 바람을 이어 그린 거예요. 관측소에서 먼 바다는 비워 뒀어요.</li>${sky?'<li>구름은 약 30분에서 1시간 전 위성 적외선 사진이에요. 추운 밤에는 땅도 옅게 희어 보일 수 있어요.</li>':''}${C.satMap?'<li>위성지도는 2025년 사진을 구름 없이 이어 붙인 거예요. 한 점이 땅 10m라 건물 하나하나는 흐려요. 건물은 그림 지도에서 끝까지 확대해 보세요.</li>':''}<li>표시가 클수록 큰 일이고, 테두리가 점선인 표시는 더 넓은 지역까지만 확인됐다는 뜻이에요.</li></ul><p class="sub">특이사항은 프로그램이 공개 자료를 모아 정리한 것이라 틀릴 수 있어요. 급할 때는 재난문자와 119 안내를 따르세요.</p><p class="sub">자료: 기상청 · ${esc([...new Set(ev.doc.sources.map(s=>s.credit).filter(c=>c!=='기상청'))].join(' · '))} · ${esc(M.credit)} · © OpenStreetMap contributors · Overture Maps Foundation · Natural Earth · 지형 음영 Tilezen(SRTM, GMTED2010, ETOPO1)${sky?' · 위성 구름 NASA GIBS, 히마와리(일본 기상청)':''}</p>`);
 $('#all').onclick=()=>{const a=sortE(items.filter(x=>on[x.category])),n=a.filter(x=>x.la==null&&x.place?.precision!=='sea');if(!n.length)return list('특이사항 전체',a);
- show(`<h2>전국 소식</h2><p class="sub">한 곳을 짚을 수 없어 지도에 표시하지 않은 소식이에요.</p>${rows(n)}<h2 style="margin-top:16px">지도에 있는 특이사항</h2>${rows(a.filter(x=>!n.includes(x)))}`);bind()};
+ show(`<h2>전국 주요 소식</h2><p class="sub">한 곳을 짚을 수 없어 지도에 표시하지 않은 소식이에요.</p>${rows(n)}<h2 style="margin-top:16px">지도에 있는 특이사항</h2>${rows(a.filter(x=>!n.includes(x)))}`);bind()};
+$('#sat')&&($('#sat').onclick=()=>{sat=!sat;satBtn();wz=-1;keep();paint();draw()});satBtn();
 $('#zin').onclick=()=>map.zoomIn(1);$('#zout').onclick=()=>map.zoomOut(1);$('#home').onclick=()=>{$('#sheet').hidden=true;home()};
 $$('#layers button').forEach(b=>b.onclick=()=>{layer=b.dataset.l;legend();paint();draw();motion();keep()});
 map.on('zoomend',paint);map.on('moveend',()=>{needEmd();draw()});
