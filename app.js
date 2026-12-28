@@ -126,8 +126,8 @@ const stamp=()=>{const o=wx.doc.observed_at,late=!wx.saved&&!wx.doc.places.some(
  $('#tag').hidden=!(wx.saved||ev.saved);$('#tag').textContent=wx.saved&&ev.saved?'저장본':wx.saved?'날씨 저장본':'특이사항 저장본';$('#time').classList.toggle('old',late||ev.late)};
 // ── 그리기 ──
 const paint=()=>{const z=map.getZoom(),l=LY[layer],lv=level(),st=stOn();
- field.setStyle(f=>{const c=f.properties.code,h=lv>=2&&emd.get(c)?.layer;return{fillColor:l.c(val(U.get(c))[layer]),fillOpacity:h?0:st?.18:sat?tint(z):.86,color:st?'#8aa0b0':sat?'#f1f6fa':'#0a151e',weight:lv?1:0,opacity:lv?(sat?.55:.9):0}});
- if(lv>=2)for(const e of emd.values())if(e.layer&&map.hasLayer(e.layer))e.layer.setStyle(subStyle);edge.setStyle({weight:lv?2.4:1.8,color:sat?'#fff':'#0a151e',opacity:sat?.75:1})};
+ field.setStyle(f=>{const c=f.properties.code,h=lv>=2&&emd.get(c)?.layer;return{fillColor:l.c(val(U.get(c))[layer]),fillOpacity:h?0:st?.18:sat?tint(z):.86,color:st?'#8aa0b0':sat?'#f1f6fa':'#0a151e',weight:lv?1:0,opacity:lv?(sat?(z>=13?0:.55):.9):0}});
+ if(lv>=2)for(const e of emd.values())if(e.layer&&map.hasLayer(e.layer))e.layer.setStyle(subStyle);edge.setStyle({weight:lv?2.4:1.8,color:sat?'#fff':'#0a151e',opacity:sat?(z>=13?0:.75):1})};
 const tint=z=>layer==='c'?0:z>=13?.06:z>=11?.16:.3;            // 위성지도 위에는 날씨 색을 옅게만
 const subStyle=f=>{const st=stOn();return{fillColor:LY[layer].c(val(U.get(f.properties.code))[layer]),fillOpacity:st?(map.getZoom()>=14?.1:.22):sat?tint(map.getZoom()):.86,color:st?'#d5e2ec':sat?'#fff':'#0a151e',weight:st?1:.8,opacity:st?.55:sat?.5:.7,dashArray:sat?'2 5':null}};
 const amt=v=>v==null?'자료 없음':v<.05?'없음':(+v.toFixed(1))+'mm';
