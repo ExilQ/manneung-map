@@ -260,7 +260,7 @@ $('#tlabel').onclick=()=>{const k=t=>new Date(t+9*H1).toISOString().slice(0,16),
 if(window.MapNav){const sg=(la,lo)=>SGG.find(u=>has(u,la,lo)),nearE=(la,lo)=>{const s=sg(la,lo);if(!s)return'';const e=at(2).find(u=>u.c.startsWith(s.c)&&has(u,la,lo));return e?s.n+' '+e.n:s.n};
  // 지나는 시각의 예보: 시간 막대와 같은 자료에서 시·군·구 값을 읽는다
  const fcAt=async P=>Promise.all(P.map(async p=>{const u=sg(p.la,p.lo)||nearS(p.la,p.lo);if(!u)return null;const m=await Feeds.at(hourOf(p.at),SGG,U).catch(()=>null),v=m?.kind==='fc'&&[u.c,u.c.slice(0,2)].map(c=>m.u.get(c)).find(v=>v?.t!=null);if(!v)return null;fcN=m.src;const k=v.i&&v.i!=='none'?v.i:'none';return{t:v.t,wind:v.w,sky:WL[k]||'',icon:k,wet:(v.r||0)>0||/rain|snow|sleet|shower|fog/.test(k)}}));let fcN='';
- const nav=window.Nav=MapNav.mount({map,data:'../data/nav',searchPlaces:q=>Search.find(q,{T,items:[],at:map.getCenter(),path:pathN}).then(r=>r.a),nameAt:nearE,regionAt:(la,lo)=>sg(la,lo)?.c,
+ const nav=window.Nav=MapNav.mount({map,data:'../data/nav',searchPlaces:q=>Search.find(q,{T,items:[],at:map.getCenter(),path:pathN}).then(r=>r.a.map(x=>({...x,sub:x.sub||x.k}))),nameAt:nearE,regionAt:(la,lo)=>sg(la,lo)?.c,
   getEvents:()=>ev.list,getWeather:()=>wx.doc,forecast:fcAt,forecastCredit:()=>fcSrc(fcN),
   onOpen(){document.body.classList.add('nv-on');$('#sheet').hidden=true;closeF(true);ring.clearLayers();flow.set(false);if(T0>Date.now()&&!nv0){nv0=true;nav.setDeparture(T0)}},
   onClose(){document.body.classList.remove('nv-on');nv0=false;motion()},
