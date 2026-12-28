@@ -16,7 +16,7 @@ function arrow(t,c='#fff'){const T=t.type,st=`fill="none" stroke="${c}" stroke-w
  else if(T==='arrive')g=`<path ${st} style="stroke-width:5" d="M14 44V6M14 8h20l-5 7 5 7H14"/>`;
  else if(T==='depart')g=`<path ${st} d="M24 43V8${head(24,7,0)}"/>`;
  else{let a=t.ang||0;const lr=/left/.test(T)?-1:1;if(/keep|exit/.test(T)){const b=lr*32;const[x,y]=ray(b,20),[u,v]=ray(-lr*(T.startsWith('exit')?0:28),21);g=`<path ${dim} d="M24 44V28L${u} ${v}"/><path ${st} d="M24 44V28L${x} ${y}${head(x,y,b)}"/>`}
-  else{if(T==='straight')a=0;a=Math.max(-150,Math.min(150,a));if(T==='left'||T==='right')a=lr*90;const[x,y]=ray(a,18);g=`<path ${st} d="M24 45V26L${x} ${y}${head(x,y,a)}"/>`}}
+  else{if(T==='straight')a=0;a=Math.max(-150,Math.min(150,a));if(T==='left'||T==='right')a=lr*90;const hk=Math.abs(a)>110;if(hk)a=Math.sign(a)*Math.min(128,Math.abs(a));const cx=hk?24-Math.sign(a)*11:24,cy=hk?12:26,[x,y]=ray(a,hk?28:18,cx,cy);g=`<path ${st} d="M${cx} 45V${cy}L${x} ${y}${head(x,y,a)}"/>`}}
  return`<svg class="a" viewBox="0 0 48 48" aria-hidden="true">${g}</svg>`}
 const LA={left:-90,slight_left:-40,sharp_left:-130,through:0,right:90,slight_right:40,sharp_right:130,reverse:180,merge_to_left:-40,merge_to_right:40};
 const laneSvg=x=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round">${(x.a.length&&x.a[0]!=='none'?x.a:['through']).map(k=>{const a=(LA[k]??0)*Math.PI/180;if(k==='reverse')return'<path d="M16 21V9a4 4 0 0 0-8 0v7M5 13l3 3 3-3"/>';const X=12+Math.sin(a)*8,Y=12-Math.cos(a)*8,h=d=>`${X-Math.sin(a+d)*4.5} ${Y+Math.cos(a+d)*4.5}`;return`<path d="M12 21v-9L${X} ${Y}M${h(.7)}L${X} ${Y}L${h(-.7)}"/>`}).join('')}</svg>`;
