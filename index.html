@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>만능지도</title>
+<meta name="description" content="온도, 날씨, 사건사고·기상재해·행사를 지도 한 장에서 보는 만능지도">
+<meta name="claude:search" content="대한민국 지도 한 장에 온도, 날씨, 사건사고·기상재해·행사를 함께 보여 주는 만능지도. 확대하면 시·군·구, 지하철, 거리로 자세해지고 누르면 설명이 열리는 어두운 색 지도.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1a26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230c1a26'/%3E%3Cpath d='M12 4a5.500 5.500 0 0 0-5.500 5.500C6.500 14 12 20 12 20s5.500-6 5.500-10.500A5.500 5.500 0 0 0 12 4z' fill='%2335bfc9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<div id="map" aria-label="대한민국 날씨와 특이사항 지도"></div>
+<div id="top"><button id="title" class="pill" aria-label="이 지도 설명"><b>만능지도 <span class="ex" id="tag" style="vertical-align:2px" hidden></span></b><small id="time">불러오는 중</small></button>
+<div id="zoom" class="pill"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="home" class="t">전국</button><button id="all" class="t">목록</button></div></div>
+<div id="steps" class="pill" role="group" aria-label="보는 단위"></div>
+<div id="demo" hidden></div>
+<div id="dock" class="pill"><div id="layers"><button data-l="t">온도</button><button data-l="r">비·눈</button><button data-l="w">바람</button><button data-l="c">구름</button></div>
+<div id="legend"></div><div id="cats"></div></div>
+<section id="sheet" hidden aria-live="polite"></section>
+<div id="msg">지도를 불러오는 중이에요</div>
+<script src="vendor/leaflet.js"></script><script src="config.js"></script><script src="feeds.js"></script><script src="live.js"></script><script src="app.js"></script>
+</body></html>
