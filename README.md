@@ -14,7 +14,7 @@
 - 위성 구름: NASA GIBS, 히마와리 위성(일본 기상청). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Observing System Data and Information System (EOSDIS).
 - 거리 지도(1.1부터): OpenFreeMap © OpenMapTiles, Data from OpenStreetMap
 - 장소 검색 목록(1.1부터): Overture Maps Foundation Places(CDLA Permissive 2.0. Meta, Microsoft, Foursquare(Apache 2.0), AllThePlaces(CC0) 자료 포함), © OpenStreetMap contributors. 이름과 위치만 골라 다시 정리했습니다
-- 예보(1.1부터): 날씨 피드에 예보가 없을 때 Open-Meteo.com(CC BY 4.0). 비상업용으로만 씁니다
+- 예보(1.1부터): 날씨 피드에 예보가 없을 때 Open-Meteo.com(CC BY 4.0, 비상업용), MET Norway(CC BY 4.0)
 - 지도 라이브러리: Leaflet(BSD 2-Clause), MapLibre GL JS(BSD 3-Clause), maplibre-gl-leaflet(ISC)
 
 ## 버전

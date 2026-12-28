@@ -31,6 +31,14 @@ return{
  json:get};
 async function load1(sgg,U){
  if(C.weather)try{const d=await get(`${trim(C.weather)}/v1/${C.countries[0]}/forecast.json`);if(Date.parse(d.hours.at(-1))>Date.now()+12*36e5)return{src:d.source?.name||'',hours:d.hours.map(h=>Date.parse(h)),units:new Map(Object.entries(d.units))}}catch{}
+ try{return await meteo(sgg)}catch(e){console.warn('Open-Meteo',e.message);return met(U)}}
+// 시·도마다 한 곳만 묻는 두 번째 예보(노르웨이 기상청, CC BY 4.0). 사용량이 적은 사이트의 직접 요청은 약관에서 허용한다
+async function met(U){if(!C.forecast2)throw Error('예보 없음');const S=[...U.values()].filter(u=>u.lv===0),h0=Math.floor(Date.now()/36e5)*36e5,hours=Array.from({length:49},(_,i)=>h0+i*36e5),units=new Map();
+ const I=c=>/thunder/.test(c)?'thunder':/sleet/.test(c)?'sleet':/snow/.test(c)?'snow':/showers/.test(c)?'shower':/rain/.test(c)?'rain':/fog/.test(c)?'fog':/^cloudy/.test(c)?'cloud':/partly/.test(c)?'sun-cloud':'sun';
+ await Promise.all(S.map(async(u,k)=>{await new Promise(r=>setTimeout(r,k*70));const x=await fetch(`${C.forecast2}?lat=${u.la.toFixed(2)}&lon=${u.lo.toFixed(2)}`);if(!x.ok)throw Error(x.status);const m=new Map((await x.json()).properties.timeseries.map(e=>[Date.parse(e.time),e.data])),g=f=>hours.map(h=>{const d=m.get(h);return d?f(d)??null:null});
+  units.set(u.c,{t:g(d=>d.instant.details.air_temperature),r:g(d=>d.next_1_hours?.details.precipitation_amount),w:g(d=>d.instant.details.wind_speed),d:g(d=>d.instant.details.wind_from_direction),i:g(d=>d.next_1_hours&&I(d.next_1_hours.summary.symbol_code))})}));
+ return{src:'노르웨이 기상청',hours,units}}
+async function meteo(sgg){
  if(!C.forecast)throw Error('예보 없음');
  let s;try{s=JSON.parse(localStorage.mmapfc||'null')}catch{}
  if(!s||Date.now()-s.at>108e5||s.n!==sgg.length){const o=[];const q=k=>sgg.map(u=>u[k].toFixed(2)).join();
