@@ -240,7 +240,7 @@ const FS=$('#srch'),closeF=q=>{FS.hidden=true;if(q!==true)$('#find').focus({prev
 const suggest=async()=>{const q=$('#q').value.trim(),n=++fq,o=$('#res');if(!q){o.innerHTML='<p class="sub">지역, 역, 명소, 가게, 도로명 주소를 찾을 수 있어요.<br>예: 전주 한옥마을, 강남 카페, 세종대로 110</p>';return}
  let r;try{r=await Search.find(q,{T,items:items.filter(x=>x.title),at:map.getCenter(),path:pathN})}catch{if(n===fq)o.innerHTML='<p class="sub">검색 목록을 못 불러왔어요. 잠시 뒤 다시 해 주세요.</p>';return}
  if(n!==fq)return;if(!r.a.length){o.innerHTML=`<p class="sub">${q.length<2?'두 글자부터 가게와 장소도 찾아요.':'찾은 곳이 없어요. 다른 말로 찾아보세요. 도로명 주소는 “세종대로 110”처럼 써 주세요.'}</p>`;return}
- o.innerHTML=r.a.map((x,i)=>`<button class="res" data-i="${i}"><span class="k">${esc(x.k)}</span><span>${esc(x.name)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>`).join('')+(r.miss?'<p class="sub">일부 목록을 못 불러왔어요.</p>':'');o.scrollTop=0;
+ o.innerHTML=r.a.map((x,i)=>`<button type="button" class="res" data-i="${i}"><span class="k">${esc(x.k)}</span><span>${esc(x.name)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span></button>`).join('')+(r.miss?'<p class="sub">일부 목록을 못 불러왔어요.</p>':'');o.scrollTop=0;
  o.querySelectorAll('button').forEach(b=>b.onclick=()=>go(r.a[b.dataset.i]))};
 $('#find').onclick=()=>{$('#sheet').hidden=true;FS.hidden=false;$('#q').focus();$('#q').select();Search.ready().catch(()=>{});suggest()};
 $('#q').oninput=()=>{clearTimeout(ft);ft=setTimeout(suggest,130)};$('#qx').onclick=()=>{if($('#q').value){$('#q').value='';$('#q').focus();suggest()}else closeF()};
