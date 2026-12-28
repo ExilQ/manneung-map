@@ -15,6 +15,7 @@
 - 거리 지도(1.1부터): OpenFreeMap © OpenMapTiles, Data from OpenStreetMap
 - 장소 검색 목록(1.1부터): Overture Maps Foundation Places(CDLA Permissive 2.0. Meta, Microsoft, Foursquare(Apache 2.0), AllThePlaces(CC0) 자료 포함), © OpenStreetMap contributors. 이름과 위치만 골라 다시 정리했습니다
 - 예보(1.1부터): 날씨 피드에 예보가 없을 때 Open-Meteo.com(CC BY 4.0, 비상업용), MET Norway(CC BY 4.0)
+- 길안내(1.2부터): 길, 차로, 제한속도, 카메라는 © OpenStreetMap contributors. `data/nav`의 길 조각은 OpenStreetMap에서 뽑아 만든 자료로 ODbL 1.0에 따라 나눕니다. 높낮이는 Terrain Tiles(Mapzen, AWS). 실시간 교통은 없고 빠진 제한속도가 많으니 표지판과 신호를 먼저 따르세요. 내 위치는 기기 밖으로 보내지 않습니다
 - 지도 라이브러리: Leaflet(BSD 2-Clause), MapLibre GL JS(BSD 3-Clause), maplibre-gl-leaflet(ISC)
 
 ## 버전

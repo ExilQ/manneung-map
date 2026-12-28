@@ -80,7 +80,7 @@ dl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}dt{fon
 @media(max-width:799px){#map.sat~#dock{bottom:calc(56px + env(safe-area-inset-bottom))}}
 #zoom button[aria-pressed=true]{background:#e9f1f7;color:#0c1a26}
 
-#find{display:flex;align-items:center;gap:6px;height:44px;padding:0 13px;font-weight:700;font-size:14px;flex:none}#find svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
+#find,#navi{display:flex;align-items:center;gap:6px;height:44px;padding:0 13px;font-weight:700;font-size:14px;flex:none}#find svg,#navi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linecap:round}
 #zoom{margin-left:auto}#title{flex:0 1 auto}#title small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #srch{position:absolute;z-index:1050;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));max-width:460px}#srch[hidden]{display:none}
 #srch .in{display:flex;align-items:center;height:52px}#q{flex:1;height:100%;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:0 4px 0 16px;outline:0;-webkit-appearance:none;appearance:none}#q::-webkit-search-cancel-button{display:none}#q::placeholder{color:var(--sub)}#qx{width:48px;height:48px;font-size:24px}
@@ -97,3 +97,6 @@ dl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}dt{fon
 .ver{display:inline-block;background:#24475a;color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-left:3px;vertical-align:2px}
 .leaflet-street-pane.ras{filter:invert(1) hue-rotate(180deg) brightness(1.3) contrast(1.12) saturate(.85)}
 @media(max-width:799px){#map.fc .leaflet-control-attribution{white-space:normal}#map.fc:not(.sat)~#dock{bottom:calc(36px + env(safe-area-inset-bottom))}}
+@media(max-width:799px){#find{width:44px;padding:0;justify-content:center}#find span{display:none}#navi{padding:0 11px;gap:4px}#title b{white-space:nowrap}}
+#zoom,#navi{flex:none}#title{overflow:hidden}
+@media(max-width:400px){#navi svg{display:none}#title{padding:6px 9px}#title b{font-size:16px;letter-spacing:-.3px}#title .ex{padding:1px 5px}}
