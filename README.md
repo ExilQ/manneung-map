@@ -11,6 +11,7 @@
 - 지도, 지하철, 강, 큰길, 봉우리, 명소: © OpenStreetMap contributors (ODbL), Overture Maps Foundation
 - 산과 골짜기 음영: Tilezen Terrain Tiles(SRTM, GMTED2010, ETOPO1 등). ETOPO1, GMTED2010과 SRTM은 미국 NOAA와 USGS 제공
 - 위성지도: EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0. 비영리로만 쓸 수 있습니다
+- 항공사진(1.3부터): 국토교통부 브이월드 https://www.vworld.kr (공공누리 제1유형, 제3자 권리 포함). `vworld-key.txt`의 인증키는 이 사이트 주소에만 맞춰 받은 것입니다
 - 위성 구름: NASA GIBS, 히마와리 위성(일본 기상청). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Observing System Data and Information System (EOSDIS).
 - 거리 지도(1.1부터): OpenFreeMap © OpenMapTiles, Data from OpenStreetMap
 - 장소 검색 목록(1.1부터): Overture Maps Foundation Places(CDLA Permissive 2.0. Meta, Microsoft, Foursquare(Apache 2.0), AllThePlaces(CC0) 자료 포함), © OpenStreetMap contributors. 이름과 위치만 골라 다시 정리했습니다

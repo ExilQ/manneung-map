@@ -35,7 +35,7 @@ const cloud=(map,url,done)=>{const pane=map.createPane('cloud');pane.style.zInde
    g.putImageData(d,0,0)}catch(x){}cb(null,e)};im.onerror=()=>cb(new Error('tile'),e);im.src=src(this.options.t,c.z,c.x,c.y);return e}});
  let times=[],ls=new Map(),cur=null,on=false,timer=0,found=0;
  const probe=(t,n)=>new Promise(r=>{const im=new Image;im.onload=()=>r(t);im.onerror=()=>r(n?probe(t-6e5,n-1):null);im.src=src(t,5,27,12)});
- const lay=t=>{if(!ls.has(t))ls.set(t,new G({t,pane:'cloud',maxNativeZoom:6,maxZoom:18,opacity:0,updateWhenZooming:false}));return ls.get(t)};
+ const lay=t=>{if(!ls.has(t))ls.set(t,new G({t,pane:'cloud',maxNativeZoom:6,maxZoom:19,opacity:0,updateWhenZooming:false}));return ls.get(t)};
  const show=t=>{cur=t;for(const[k,l]of ls)l.setOpacity(k===t?1:0);const l=lay(t);if(on&&!map.hasLayer(l))l.addTo(map);l.setOpacity(1)};
  const find=async()=>{found=Date.now();const t=await probe(Math.floor((Date.now()-12e5)/6e5)*6e5,14);if(!t)return false;if(t===times.at(-1))return true;const live=cur==null||cur===times.at(-1);times=[6,5,4,3,2,1,0].map(i=>t-i*18e5);
   for(const[k,l]of ls)if(!times.includes(k)){l.remove();ls.delete(k)}if(live||!times.includes(cur))show(t);return true};

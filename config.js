@@ -10,5 +10,6 @@ window.MAP_CONFIG={
   forecast2:'https://api.met.no/weatherapi/locationforecast/2.0/compact',  // 위의 것이 안 될 때. CC BY 4.0
   sat:'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/Himawari_AHI_Band13_Clean_Infrared/default/{t}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png',  // 비우면 구름 버튼이 사라진다
   satMap:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg',  // CC BY-NC-SA 4.0: 돈을 버는 사이트에는 못 쓴다
+  air:{url:'https://api.vworld.kr/req/wmts/1.0.0/{key}/Satellite/{z}/{y}/{x}.jpeg',keyFile:'vworld-key.txt',from:13},  // 브이월드 항공사진(1.3부터). 공공누리 1유형, 제3자 권리 포함: 출처를 보여야 한다
   hideNewsOnly:true        // 사용 허락을 확인하기 전까지 켜 둔다. true면 언론 제목 목록으로만 알게 된 소식을 숨긴다
 };
