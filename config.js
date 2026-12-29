@@ -1,7 +1,7 @@
 // 자료 주소. 비워 두면 data/ 안의 저장본만 보여 준다.
 window.MAP_CONFIG={
   weather:'https://raw.githubusercontent.com/ExilQ/world-weather-feed/data',
-  events:'',               // 예: https://....up.railway.app
+  events:'https://events-production-be2766b5.up.railway.app',  // 공개용 /v1만 열려 있다. 못 읽으면 저장본을 보여 준다
   countries:['KR'],
   // tiles와 satMap, sat, weather, events는 1.0도 함께 쓴다. 지우거나 이름을 바꾸지 않는다
   tiles:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
