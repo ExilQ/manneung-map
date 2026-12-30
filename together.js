@@ -47,7 +47,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const ago=t=>{const s=(Date.now()-t)/1000;return s<45?'방금':s<3600?Math.max(1,Math.round(s/60))+'분 전':'1시간 넘음'};
 const left=t=>{const m=Math.max(0,Math.ceil((t-Date.now())/6e4));return m>=60?`${Math.floor(m/60)}시간${m%60?` ${m%60}분`:''}`:m+'분'};
 const far=m=>m<950?Math.round(m/10)*10+'m':(m/1000).toFixed(m<9500?1:0)+'km';
-const WHY={time:'정한 시간이 지나 위치 나누기가 끝났어요.',host:'방을 만든 사람이 위치 나누기를 끝냈어요.',kick:'방을 만든 사람이 내보냈어요.',gone:'이 방에는 다시 들어갈 수 없어요.',locked:'새 사람을 받지 않는 방이에요. 방을 만든 사람에게 물어보세요.',full:'12명이 모두 차서 들어갈 수 없어요.',none:'끝났거나 없는 방이에요. 새 초대를 받아 주세요.',net:'연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.',taken:'방을 만들지 못했어요. 다시 해 주세요.',key:'방 만들기 열쇠가 맞지 않아요.'};
+const WHY={time:'정한 시간이 지나 위치 나누기가 끝났어요.',host:'방을 만든 사람이 위치 나누기를 끝냈어요.',kick:'방을 만든 사람이 내보냈어요.',gone:'이 방에는 다시 들어갈 수 없어요.',locked:'새 사람을 받지 않는 방이에요. 방을 만든 사람에게 물어보세요.',full:'12명이 모두 차서 들어갈 수 없어요.',none:'끝났거나 없는 방이에요. 새 초대를 받아 주세요.',net:'연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.',taken:'방을 만들지 못했어요. 다시 해 주세요.',key:'방 만들기 열쇠가 맞지 않거나, 서버에 아직 열쇠가 없어요.'};
 function mount(o){
  const C=o.config||window.MAP_CONFIG,relay=C.together;if(!relay||!window.isSecureContext||!crypto?.subtle)return null;
  const map=o.map,host=o.host||map.getContainer().parentElement,LS={get(k){try{return JSON.parse(localStorage[k]||'null')}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage[k]=JSON.stringify(v)}catch{}}};
@@ -71,10 +71,10 @@ function mount(o){
    if(k==='end')return over(p);if(k==='ok')LS.set('mmapRoom',{...S,key:undefined});if(k==='bye'&&p.n)toast(`${p.n} 님이 나갔어요`);bar();draw();if(view==='room')people()}})};if(sh)share(true);bar();room()};
  const over=why=>{const r=R;R=null;geo(false);awake(false);G.clearLayers();bar();if(why!=='net'||!r.S.end)LS.set('mmapRoom',null);if(why==='key'){LS.set('mmapHostKey',null);noKey=true;return make(WHY.key)}if(why==='me')return close();show('end',`<h2>위치 나누기</h2><p>${WHY[why]||WHY.net}</p><p class="so-sub">친구에게 내 위치가 더 보이지 않아요.</p><button class="so-go">확인</button>`);$('.so-go').onclick=close};
  let tt;const toast=t=>{const e=Bar.querySelector('.tg-t');if(!e)return;R.toast=t;bar();clearTimeout(tt);tt=setTimeout(()=>{if(R){R.toast='';bar()}},4000)};
- const bar=()=>{document.body.classList.toggle('tg-on',!!R);Bar.hidden=!R;document.title=R?.share?'● 위치 나누는 중 · '+wasTitle:wasTitle;if(!R)return;const n=[...R.x.people.values()].filter(p=>p.on).length,on=R.share,st=R.x.st;Bar.className='tg-bar'+(on?' on':'');
+ const bar=()=>{document.body.classList.toggle('tg-on',!!R);Bar.hidden=!R;document.title=R?.share?'● 위치 나누는 중 · '+wasTitle:wasTitle;btn.setAttribute('aria-pressed',!!R);if(!R)return;const n=[...R.x.people.values()].filter(p=>p.on).length,on=R.share,st=R.x.st;Bar.className='tg-bar'+(on?' on':'');
   const t=R.toast||(!st.on?'다시 연결하는 중':on?(me?`내 위치 나누는 중${pick.coarse?'(대략)':''}`:'내 위치를 찾는 중'):'내 위치는 안 보여요')+` · ${n?`친구 ${n}명`:'친구를 기다려요'}`;
   if(!Bar.firstChild){Bar.innerHTML='<button class="tg-t"></button><button class="tg-p"></button>';Bar.children[0].onclick=()=>view==='room'?close():room();Bar.children[1].onclick=()=>{share(!R.share);if(view==='room')room()}}
-  Bar.children[0].textContent=t;Bar.children[1].textContent=on?'멈추기':'나누기';btn.setAttribute('aria-pressed',true)};
+  Bar.children[0].textContent=t;Bar.children[1].textContent=on?'멈추기':'나누기'};
  const draw=()=>{G.clearLayers();btn.setAttribute('aria-pressed',!!R);if(!R)return;let i=0;const put=(a,html,name)=>L.marker([a.la,a.lo],{pane:'friends',icon:L.divIcon({html,className:'',iconSize:[0,0]}),title:name,alt:name,zIndexOffset:100});
   if(me&&R.share){if(me.a>30)L.circle([me.la,me.lo],{pane:'friends',radius:me.a,color:'#fff',weight:1,fillOpacity:.08,interactive:false}).addTo(G);put(me,'<div class="tg-me"></div>','내 위치').addTo(G)}
   for(const p of R.x.people.values()){p.c??=COL[(R.ci=(R.ci??-1)+1)%COL.length];if(!p.at)continue;const old=!p.on||p.s==='away'||Date.now()-p.at.t>6e4;if(p.at.z||p.at.a>60)L.circle([p.at.la,p.at.lo],{pane:'friends',radius:p.at.a||900,color:p.c,weight:1.5,fillOpacity:.1,interactive:false}).addTo(G);
@@ -82,7 +82,7 @@ function mount(o){
  const fit=()=>{const a=[...R.x.people.values()].filter(p=>p.at).map(p=>[p.at.la,p.at.lo]);if(me)a.push([me.la,me.lo]);if(a.length)map.fitBounds(a,{maxZoom:15,paddingTopLeft:[50,170],paddingBottomRight:[innerWidth<800?110:60,innerWidth<800?230:60]})};
  const people=()=>{const e=$('.tg-l');if(!e||!R)return;const L2=[...R.x.people.values()],host=R.x.st.host===R.S.id;
   e.innerHTML=L2.length?L2.map(p=>`<div class="tg-r" data-id="${esc(p.id)}"><i style="background:${p.c||'#789'}"></i><span><b>${esc(p.n||'들어오는 중')}${p.id===R.x.st.host?' · 방장':''}</b><small>${!p.on?`연결 끊김${p.at?', 마지막 위치 '+ago(p.at.t):''}`:p.s==='away'?`화면을 꺼서 멈춤${p.at?', '+ago(p.at.t):''}`:p.at?`${ago(p.at.t)}${p.at.z?' · 대략 위치':''}${me?' · 나와 '+far(dist(me,p.at)):''}`:'위치를 나누지 않는 중'}</small></span>${p.at?'<button data-v>보기</button>':''}${host?'<button data-k>내보내기</button>':''}</div>`).join(''):'<p class="so-sub">아직 아무도 없어요. 초대 링크를 보내 주세요.</p>';
-  $('[data-f]').hidden=!L2.some(p=>p.at);$('.tg-left').textContent=`${left(R.x.st.end||R.S.end||Date.now())} 뒤 저절로 끝나요`;
+  $('[data-f]').hidden=!L2.some(p=>p.at);{const e=R.x.st.end||R.S.end;$('.tg-left').textContent=e?`${left(e)} 뒤 저절로 끝나요`:'연결하는 중이에요'};
   e.querySelectorAll('.tg-r').forEach(r=>{const p=R.x.people.get(r.dataset.id);r.querySelector('[data-v]')?.addEventListener('click',()=>{close();map.setView([p.at.la,p.at.lo],Math.max(map.getZoom(),15))});const k=r.querySelector('[data-k]');k?.addEventListener('click',()=>{if(R.kick===p.id){R.x.cmd({k:'kick',id:p.id});R.kick=null}else{R.kick=p.id;k.textContent='정말요?'}})})};
  const link=()=>new URL(window.MAP_ROOT||'./',location.href.split(/[?#]/)[0]).href+'#t='+R.S.secret;
  const room=()=>{if(!R)return;const host=R.x.st.host===R.S.id||!!R.S.ht;R.kick=null;show('room',`<h2>함께 보는 지도</h2><p class="so-sub tg-left"></p>${geoErr?`<p class="tg-w">${geoErr}</p>`:''}
