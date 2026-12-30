@@ -282,6 +282,9 @@ if(window.MapNav){const sg=(la,lo)=>SGG.find(u=>has(u,la,lo)),nearE=(la,lo)=>{co
   onTime(t){const h=t==null?null:hourOf(t),v=h==null||h<=NOW()||h>NOW()+48*H1?null:h;if(v!==T0)timeTo(v)}});let nv0=false;
  $('#navi').onclick=()=>nav.open();
  const sh=document.querySelector('.nv-sheet');new ResizeObserver(()=>document.body.style.setProperty('--nvb',wide()||sh.hidden?0:sh.offsetHeight+'px')).observe(sh)}else $('#navi').remove();
+// ── 지역 저장, 친구와 위치 나누기 ──
+const SO={map,bar:$('#zoom'),config:C,nameAt:(la,lo)=>{const u=SGG.find(u=>has(u,la,lo))||nearS(la,lo);return u?u.n:''},isSat:()=>sat,onOpen(){$('#sheet').hidden=true;closeF(true);window.Nav?.isOpen&&Nav.close()}};
+window.Offline=window.MapOffline?.mount({...SO,onNet(ok){if(ok){lastW=lastE=0;tick()}}});window.Together=window.MapTogether?.mount(SO);
 const getHist=()=>Feeds.history().then(h=>{hist=h;tset()}).catch(()=>{});tset();getHist();
 map.on('zoomend',paint);map.on('moveend',()=>{needEmd();draw()});
 const all=()=>{stamp();legend();paint();draw()};$('#tbar').hidden=layer==='c';takeW();takeE();needEmd();all();motion();

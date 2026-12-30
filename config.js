@@ -3,6 +3,7 @@ window.MAP_CONFIG={
   weather:'https://raw.githubusercontent.com/ExilQ/world-weather-feed/data',
   events:'https://events-production-be2766b5.up.railway.app',  // 공개용 /v1만 열려 있다. 못 읽으면 저장본을 보여 준다
   countries:['KR'],
+  together:'wss://relay-production-02b1dd49.up.railway.app',  // 위치 나누기 중계. 비우면 '함께' 단추가 나오지 않는다
   // tiles와 satMap, sat, weather, events는 1.0도 함께 쓴다. 지우거나 이름을 바꾸지 않는다
   tiles:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   street:'https://tiles.openfreemap.org',   // 거리 지도(벡터). 비우면 큰길만 보인다

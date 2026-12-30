@@ -1,14 +1,14 @@
 // 자료 읽기: 날씨 피드(1시간)와 특이사항 피드(1분). 못 읽으면 마지막 값, 그것도 없으면 저장본을 쓴다.
 window.Feeds=(()=>{
 const C=window.MAP_CONFIG,trim=u=>u.replace(/\/+$/,'');
-const get=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),12000);try{const r=await fetch(u,{signal:a.signal,cache:'no-cache'});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}};
+const get=async u=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),12000);try{const r=await fetch(u,{signal:a.signal,cache:'no-cache'});if(!r.ok)throw Error(r.status);const d=await r.json(),s=r.headers.get('x-mmap-saved');if(s&&d&&typeof d==='object')Object.defineProperty(d,'_saved',{value:s});return d}finally{clearTimeout(t)}};
 // 보는 순간의 시각으로 오래된 정도를 다시 계산한다(날씨 피드의 client/weather-feed.mjs와 같은 규칙)
 const age=(d,now)=>{if(!d.observed_at)return d;const b=Date.parse(d.observed_at),l=['fresh_until','stale_after','hide_after'].map(k=>Date.parse(d[k])-b);
  return{...d,places:d.places.map(p=>{if(!p.observed_at||p.status==='missing')return{...p,status:'missing'};const a=now-Date.parse(p.observed_at);return{...p,status:a<=l[0]?'fresh':a<=l[1]?'late':a<=l[2]?'stale':'missing'}})}};
-const merge=(docs,key)=>({...docs[0],[key]:docs.flatMap(d=>d[key])});
+const merge=(docs,key)=>({...docs[0],[key]:docs.flatMap(d=>d[key]),_off:docs.some(d=>d._saved)}),born=d=>Date.parse(d.generated_at||d.observed_at)||0;
 const one=(base,file,key)=>{let last=null,saved=false;return async()=>{
  const load=b=>Promise.all(C.countries.map(c=>get(`${b}/v1/${c}/${file}`))).then(d=>merge(d,key));
- if(base){try{last=await load(trim(base));saved=false;return{doc:last,saved,ok:true}}catch{if(last)return{doc:last,saved,ok:false}}}
+ if(base){try{const d=await load(trim(base));if(d._off&&last&&born(last)>=born(d))return{doc:last,saved,ok:false};last=d;saved=d._off;return{doc:last,saved,ok:!saved}}catch{if(last)return{doc:last,saved,ok:false}}}
  if(!last||!saved){last=await load('data');saved=true}return{doc:last,saved,ok:!base}}};
 // 전국 관측소 약 740곳과 시·도, 시·군·구 값. 이것을 못 읽으면 관측소 97곳 파일로 버틴다
 const st=one(C.weather,'stations.json','places'),u0=one(C.weather,'units/sido.json','units'),u1=one(C.weather,'units/sgg.json','units'),emdL={};

@@ -18,6 +18,9 @@
 - 예보(1.1부터): 날씨 피드에 예보가 없을 때 Open-Meteo.com(CC BY 4.0, 비상업용), MET Norway(CC BY 4.0)
 - 길안내(1.2부터): 길, 차로, 제한속도, 카메라는 © OpenStreetMap contributors. `data/nav`의 길 조각은 OpenStreetMap에서 뽑아 만든 자료로 ODbL 1.0에 따라 나눕니다. 높낮이는 Terrain Tiles(Mapzen, AWS). 실시간 교통은 없고 빠진 제한속도가 많으니 표지판과 신호를 먼저 따르세요. 내 위치는 기기 밖으로 보내지 않습니다
 - 지도 라이브러리: Leaflet(BSD 2-Clause), MapLibre GL JS(BSD 3-Clause), maplibre-gl-leaflet(ISC)
+- 지역 저장(1.4부터): 거리 지도는 OpenFreeMap 약관이 허용하는 범위(한 번에 3,000장, 50MB)에서만 기기에 담습니다. 위성사진과 OpenStreetMap 그림 타일은 담지 않습니다
+- 위치 나누기(1.4부터): 초대 링크를 가진 사람끼리만 봅니다. 위치와 이름은 기기에서 암호로 잠근 뒤 보내고, 서버는 저장하지 않습니다
+- QR 그림: qrcode-generator(Kazuhiko Arase, MIT)
 
 ## 버전
 
